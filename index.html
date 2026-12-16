@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сынақ, 1 сынып</title>
+<meta name="claude:search" content="Балаларға арналған көп пәнді тест беті қазақ тілінде: пән мен сұрақ санын таңдайды, атын жазады, рейтинг пен жеке статистика көреді. Дұрыс жауапқа конфетти, қателікке мұңды смайлик. Сұрақтар Google кестесінен алынады. Викторина, quiz, kids test.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f5ff;--card:#fff;--ink:#1f2a44;--muted:#5b6784;--main:#4f46e5;--sun:#ffc93c;--good:#1fa463;--bad:#e5365f;--line:#d5e3f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b34;--card:#1f2848;--ink:#f2f5ff;--muted:#a9b3d6;--line:#34406b;--good:#3ddc97;--bad:#ff6b8b}}
+:root[data-theme="dark"]{--bg:#141b34;--card:#1f2848;--ink:#f2f5ff;--muted:#a9b3d6;--line:#34406b;--good:#3ddc97;--bad:#ff6b8b}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:500;min-height:100vh}
+main{max-width:600px;margin:0 auto;padding:12px 14px 28px}
+.ad{min-height:60px;margin:8px 0;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.card{background:var(--card);border-radius:28px;padding:22px 18px;border:3px solid var(--line)}
+.nav{display:flex;gap:8px;margin:4px 0 10px}
+.nav button{flex:1;padding:10px;font:inherit;font-weight:800;font-size:16px;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:16px;cursor:pointer}
+.nav button.on{background:var(--main);border-color:var(--main);color:#fff}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px;transition:width .4s}
+.cnt{font-weight:800;font-size:15px;color:var(--muted)}
+.snd{border:0;background:none;font-size:22px;cursor:pointer;padding:4px}
+h1{font-size:28px;line-height:1.15;margin:6px 0 8px;font-weight:800}
+h2{font-size:19px;margin:20px 0 10px;font-weight:800}
+.big{font-size:84px;line-height:1;margin:8px 0}
+p{margin:6px 0 14px;color:var(--muted);font-size:17px;line-height:1.4}
+.q{font-size:28px;line-height:1.3;font-weight:800;margin:4px 0 18px}
+.q sup{font-size:.6em}
+.pic{max-width:100%;max-height:200px;display:block;margin:0 auto 14px;border-radius:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;font:inherit;font-size:24px;font-weight:800;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:20px;cursor:pointer;text-align:left;transition:transform .12s}
+.opt:active:not(:disabled){transform:scale(.96)}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--main);color:#fff;font-size:17px;display:grid;place-items:center}
+.opt:disabled{cursor:default}
+.opt.good{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card));animation:shake .4s}
+.btn{display:block;width:100%;margin-top:16px;padding:16px;font:inherit;font-size:21px;font-weight:800;color:#fff;background:var(--main);border:0;border-radius:20px;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:3px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.fb{margin-top:16px;font-size:20px;font-weight:800}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.fb small{display:block;font-weight:500;font-size:16px;color:var(--muted);margin-top:4px}
+input{width:100%;padding:14px;font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:16px}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub{padding:14px 10px;font:inherit;font-weight:800;font-size:18px;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:20px;cursor:pointer}
+.sub span{display:block;font-size:34px}
+.sub small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.sub.on,.chip.on{border-color:var(--main);background:color-mix(in srgb,var(--main) 14%,var(--card))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;font:inherit;font-weight:800;font-size:16px;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:2px solid var(--line);font-size:17px}
+.row.me{background:color-mix(in srgb,var(--sun) 30%,var(--card));border-radius:12px}
+.row .rk{width:34px;font-size:22px;text-align:center}.row .nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--muted);font-weight:500}
+.st{margin:10px 0}.st div.l{display:flex;justify-content:space-between;font-weight:800;font-size:16px}
+.st .bar{height:12px;margin:4px 0}.st .bar i{background:var(--good)}
+#fx{position:fixed;left:0;right:0;top:32%;text-align:center;font-size:120px;pointer-events:none;opacity:0;z-index:20}
+#fx.on{animation:pop 1s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-30px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (max-width:380px){.opts{grid-template-columns:1fr}.q{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<!-- Жарнама орны (жоғары). Кейін осы div ішіне AdSense / РСЯ кодын қойыңыз. -->
+<div class="ad" id="ad-top">Жарнама орны</div>
+<div class="nav" id="nav"></div>
+<div class="card" id="app"></div>
+<!-- Жарнама орны (төмен). Жауап батырмаларының жанына қоймаңыз. -->
+<div class="ad" id="ad-bottom">Жарнама орны</div>
+</main>
+<div id="fx" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.browser.min.js"></script>
+<script>
+// 1) Сұрақтар кестесінің CSV сілтемесі. Бос болса, төмендегі үлгі сұрақтар қолданылады.
+const SHEET_URL = "";
+// 2) Ортақ рейтинг үшін Google Apps Script сілтемесі (міндетті емес). Бос болса, рейтинг осы құрылғыда ғана сақталады.
+const LB_URL = "";
+const GRADE = "1 сынып";
+
+// Үлгі сұрақтар: пән -> [сұрақ, [жауаптар], дұрыс жауап нөмірі (0-ден), кеңес]
+const DEMO = {
+ "Математика":[
+  ["2 + 3 = ?",["4","5","6","7"],1,"2 саусақ пен 3 саусақты қос."],
+  ["7 − 4 = ?",["2","3","4","5"],1,"7-ден артқа қарай 4 рет санап көр."],
+  ["Қай сан ең үлкен?",["6","9","4","7"],1,"Санауда соңынан келетін сан үлкен."],
+  ["10 − 6 = ?",["3","4","5","6"],1,"6 + 4 = 10 екенін ойла."],
+  ["Үшбұрышта неше қабырға бар?",["2","3","4","5"],1,"Атауында «үш» деген сөз бар."],
+  ["5 + 5 = ?",["8","9","10","11"],2,"Екі қолыңдағы саусақтарды сана."],
+  ["Қай сан 6 мен 8-дің арасында?",["5","7","9","10"],1,"6, ?, 8 деп санап көр."],
+  ["Шаршының неше бұрышы бар?",["3","4","5","6"],1,"Парақтың бұрыштарын сана."],
+  ["Жалғастыр: 2, 4, 6, ...",["7","8","9","10"],1,"Әр жолы 2-ден қосылады."]],
+ "Қазақ тілі":[
+  ["Қай сөз жануар?",["Үстел","Мысық","Кітап","Қалам"],1,""],
+  ["«Ана» сөзінде неше әріп бар?",["2","3","4","5"],1,"А, н, а деп сана."],
+  ["«Мектеп» сөзінде неше буын бар?",["1","2","3","4"],1,"Мек-теп деп айтып көр."]],
+ "Дүниетану":[
+  ["Қазақстанның астанасы қайсы?",["Астана","Алматы","Шымкент","Ақтау"],0,""],
+  ["Жылда неше маусым бар?",["2","3","4","5"],2,"Қыс, көктем, жаз, күз."],
+  ["Қай жануар үй жануары?",["Қасқыр","Сиыр","Аю","Түлкі"],1,"Ол ауылда сүт береді."]]
+};
+const ICONS=["🔢","📖","🌍","🔬","🎨","🧩","🎵","⚽"];
+const GOOD=["Тамаша!","Жарайсың!","Керемет!","Мықтысың!","Өте жақсы!"];
+const BAD=["Ештеңе етпейді!","Тағы бір рет көрерміз!","Қатесіз ешкім үйренбейді!"];
+const GOODE=["🎉","🌟","🥳","👏","🏆"], BADE=["😢","🤔","🙈"];
+
+const $=s=>document.querySelector(s), app=$("#app");
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmt=s=>esc(s).replace(/sqrt\(/g,"√(").replace(/\*/g,"×").replace(/\^\{([^}]*)\}/g,"<sup>$1</sup>").replace(/\^(-?\w+)/g,"<sup>$1</sup>");
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function parseCSV(t){const r=[];let row=[],c="",q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;else if(ch==','){row.push(c);c=""}
+  else if(ch=='\n'){row.push(c);r.push(row);row=[];c=""}else if(ch!='\r')c+=ch}
+ row.push(c);r.push(row);return r}
+
+// Кесте бағандары: A пән | B сұрақ | C-F жауаптар | G дұрыс (A-D) | H сурет | I кеңес
+function fromRows(rows){const map={"А":"A","В":"B","С":"C","1":"A","2":"B","3":"C","4":"D"},out=[];
+ rows.slice(1).forEach(r=>{
+  const s=(r[0]||"").trim(),q=(r[1]||"").trim();
+  const ix=[2,3,4,5].filter(i=>(r[i]||"").trim()), o=ix.map(i=>r[i].trim());
+  let k=(r[6]||"").trim().toUpperCase();k=map[k]||k;
+  const pos=ix.indexOf("ABCD".indexOf(k)+2);
+  if(s&&q&&o.length>=2&&pos>=0)out.push({s,q,o,c:pos,img:(r[7]||"").trim(),h:(r[8]||"").trim()})});
+ return out}
+
+function demoBank(){const b=[];Object.keys(DEMO).forEach(s=>DEMO[s].forEach(x=>b.push({s,q:x[0],o:x[1],c:x[2],h:x[3],img:""})));return b}
+async function loadBank(){
+ if(SHEET_URL){try{const r=await fetch(SHEET_URL);if(r.ok){const b=fromRows(parseCSV(await r.text()));if(b.length)return b}}catch(e){}}
+ return demoBank()}
+
+let bank=[],subjects=[],list=[],i=0,score=0,ac=null,mute=false;
+let S={name:ls.get("name",""),subj:"",n:10,filter:""};
+
+function tone(f,d,t){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+ f.forEach((x,n)=>{const o=ac.createOscillator(),g=ac.createGain(),T=ac.currentTime+n*d;o.type=t;o.frequency.value=x;
+ g.gain.setValueAtTime(.18,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(ac.destination);o.start(T);o.stop(T+d)})}catch(e){}}
+function emoji(e){const fx=$("#fx");fx.textContent=e;fx.classList.remove("on");void fx.offsetWidth;fx.classList.add("on")}
+function boom(big){if(typeof confetti!=="function")return;const o={disableForReducedMotion:true,zIndex:30};
+ confetti({...o,particleCount:big?160:90,spread:80,origin:{x:.5,y:.65}});
+ setTimeout(()=>confetti({...o,particleCount:60,angle:60,spread:60,origin:{x:0,y:.7}}),180);
+ setTimeout(()=>confetti({...o,particleCount:60,angle:120,spread:60,origin:{x:1,y:.7}}),180)}
+
+function setNav(a){const n=$("#nav");
+ if(!a){n.innerHTML="";return}
+ n.innerHTML=`<button data-p="home" class="${a=="home"?"on":""}">🏠 Басты бет</button><button data-p="rate" class="${a=="rate"?"on":""}">🏆 Рейтинг</button>`;
+ n.querySelectorAll("button").forEach(b=>b.onclick=()=>b.dataset.p=="home"?home():rating())}
+
+function home(){
+ setNav("home");
+ if(!S.subj||!subjects.includes(S.subj))S.subj=subjects[0];
+ const cnt=bank.filter(q=>q.s==S.subj).length;
+ const ns=[5,10,20,50].filter(n=>n<cnt).concat([cnt]);
+ if(!ns.includes(S.n))S.n=ns.includes(10)?10:ns[ns.length-1];
+ app.innerHTML=`<h1>Сәлем! 👋</h1><p>${GRADE}. Атыңды жаз, пәнді таңда.</p>
+  <input id="nm" maxlength="20" placeholder="Атың" value="${esc(S.name)}" autocomplete="off">
+  <h2>Пән</h2><div class="subs">${subjects.map((s,k)=>`<button class="sub ${s==S.subj?"on":""}" data-s="${esc(s)}"><span>${ICONS[k%ICONS.length]}</span>${esc(s)}<small>${bank.filter(q=>q.s==s).length} сұрақ</small></button>`).join("")}</div>
+  <h2>Неше сұрақ?</h2><div class="chips">${ns.map(n=>`<button class="chip ${n==S.n?"on":""}" data-n="${n}">${n==cnt?"Барлығы ("+n+")":n}</button>`).join("")}</div>
+  <button class="btn" id="go">Бастау</button>`;
+ $("#nm").oninput=e=>{S.name=e.target.value};
+ app.querySelectorAll(".sub").forEach(b=>b.onclick=()=>{S.subj=b.dataset.s;home()});
+ app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;home()});
+ $("#go").onclick=()=>{S.name=S.name.trim();if(!S.name){$("#nm").focus();$("#nm").placeholder="Алдымен атыңды жаз!";return}ls.set("name",S.name);tone([440],.05,"sine");start()}}
+
+function start(){
+ setNav(null);
+ const pool=bank.filter(q=>q.s==S.subj),n=Math.min(S.n,pool.length),key="seen:"+S.subj;
+ let seen=ls.get(key,[]),fresh=shuffle(pool.filter(q=>!seen.includes(q.q))),pk=fresh.slice(0,n);
+ if(pk.length<n){seen=[];pk=pk.concat(shuffle(pool.filter(q=>!pk.includes(q))).slice(0,n-pk.length))}
+ ls.set(key,seen.concat(pk.map(q=>q.q)));
+ list=shuffle(pk).map(q=>{const ix=shuffle(q.o.map((_,k)=>k));return{...q,o:ix.map(k=>q.o[k]),c:ix.indexOf(q.c)}});
+ i=0;score=0;show()}
+
+function show(){const q=list[i];
+ app.innerHTML=`<div class="top"><div class="bar"><i style="width:${i/list.length*100}%"></i></div><span class="cnt">${i+1} / ${list.length}</span>
+  <button class="snd" id="snd" aria-label="Дыбыс">${mute?"🔇":"🔊"}</button></div>
+  <div class="q">${fmt(q.q)}</div>${q.img?`<img class="pic" src="${esc(q.img)}" alt="">`:""}
+  <div class="opts">${q.o.map((t,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b><span>${fmt(t)}</span></button>`).join("")}</div><div id="fb"></div>`;
+ $("#snd").onclick=e=>{mute=!mute;e.currentTarget.textContent=mute?"🔇":"🔊"};
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k))}
+
+function answer(k){const q=list[i],ok=k===q.c,btns=app.querySelectorAll(".opt");
+ btns.forEach(b=>b.disabled=true);btns[q.c].classList.add("good");
+ if(ok){score++;boom(false);emoji(pick(GOODE));tone([523,659,784,1047],.12,"triangle")}
+ else{btns[k].classList.add("bad");emoji(pick(BADE));tone([300,220],.22,"sawtooth")}
+ const last=i===list.length-1;
+ $("#fb").innerHTML=`<div class="fb ${ok?"good":"bad"}">${ok?pick(GOOD):pick(BAD)}${!ok&&q.h?`<small>Кеңес: ${fmt(q.h)}</small>`:""}</div><button class="btn" id="nx">${last?"Нәтижені көру":"Келесі"}</button>`;
+ $("#nx").focus({preventScroll:true});
+ $("#nx").onclick=()=>{i++;i<list.length?show():finish()}}
+
+function finish(){
+ const r={name:S.name,subject:S.subj,score,total:list.length,date:new Date().toISOString().slice(0,10)};
+ const all=ls.get("results",[]);all.push(r);ls.set("results",all.slice(-300));
+ if(LB_URL)fetch(LB_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(r)}).catch(()=>{});
+ const p=score/list.length,[e,t]=p>=.9?["🏆","Чемпионсың!"]:p>=.6?["🌟","Жарайсың!"]:["💪","Тағы бір рет көрейік!"];
+ setNav("home");
+ app.innerHTML=`<div style="text-align:center"><div class="big">${e}</div><h1>${t}</h1>
+  <p>${esc(S.name)}, дұрыс жауап: <b>${score}</b> / ${list.length}</p>
+  <button class="btn" id="again">Қайтадан ойнау (сұрақтар жаңа)</button>
+  <button class="btn alt" id="rt">Рейтингті көру</button></div>`;
+ if(p>=.6){boom(true);tone([523,659,784,1047,1319],.14,"triangle")}
+ $("#again").onclick=start;$("#rt").onclick=rating}
+
+async function rating(){
+ setNav("rate");
+ app.innerHTML=`<p>Жүктелуде...</p>`;
+ let data=ls.get("results",[]);
+ if(LB_URL){try{const r=await fetch(LB_URL);if(r.ok)data=await r.json()}catch(e){}}
+ const flt=S.filter,key=x=>String(x.name).trim().toLowerCase();
+ const agg={};
+ data.filter(x=>!flt||x.subject==flt).forEach(x=>{const a=agg[key(x)]=agg[key(x)]||{name:x.name,pts:0,tot:0,n:0};a.pts+=+x.score;a.tot+=+x.total;a.n++});
+ const top=Object.values(agg).sort((a,b)=>b.pts-a.pts).slice(0,20);
+ const me=S.name.trim().toLowerCase(),medal=["🥇","🥈","🥉"];
+ const mine=data.filter(x=>key(x)==me),bySub={};
+ mine.forEach(x=>{const a=bySub[x.subject]=bySub[x.subject]||{n:0,best:0,sum:0,tot:0};a.n++;a.sum+=+x.score;a.tot+=+x.total;a.best=Math.max(a.best,Math.round(100*x.score/x.total))});
+ app.innerHTML=`<h1>Рейтинг 🏆</h1>
+  <div class="chips">${["",...subjects].map(s=>`<button class="chip ${s==flt?"on":""}" data-f="${esc(s)}">${s?esc(s):"Барлығы"}</button>`).join("")}</div>
+  <div style="margin-top:10px">${top.length?top.map((a,k)=>`<div class="row ${a.name.trim().toLowerCase()==me?"me":""}"><span class="rk">${medal[k]||k+1}</span><span class="nm">${esc(a.name)}</span><small>${a.n} тест, ${Math.round(100*a.tot?100*a.pts/a.tot:0)}%</small><b>${a.pts} ⭐</b></div>`).join(""):"<p>Әзірге нәтиже жоқ. Бірінші болып ойна!</p>"}</div>
+  <h2>Менің нәтижелерім${S.name?": "+esc(S.name):""}</h2>
+  ${Object.keys(bySub).length?Object.keys(bySub).map(s=>{const a=bySub[s],avg=Math.round(100*a.sum/a.tot);return`<div class="st"><div class="l"><span>${esc(s)}</span><span>орта ${avg}%, үздік ${a.best}%</span></div><div class="bar"><i style="width:${avg}%"></i></div><small>${a.n} рет өтті</small></div>`}).join(""):"<p>Алдымен басты бетте атыңды жазып, тест тапсыр.</p>"}
+  ${LB_URL?"":"<p><small>Рейтинг осы құрылғыдағы нәтижелерден құралған.</small></p>"}`;
+ app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;rating()})}
+
+loadBank().then(b=>{bank=b;subjects=[...new Set(b.map(q=>q.s))];home()});
+</script>
+</body>
+</html>
