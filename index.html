@@ -87,15 +87,15 @@ small{color:var(--muted);font-weight:500}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.browser.min.js"></script>
 <script>
 // ===== БАПТАУЛАР =====
-const SHEET_URL = "";    // сұрақтар кестесі (CSV). Бос болса, үлгі сұрақтар
-const SCHOOLS_URL = "";  // мектептер кестесі (CSV): A облыс, B мектеп
-const LB_URL = "";       // ортақ рейтинг (Apps Script). Бос болса, рейтинг осы құрылғыда
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQBQthjGjoDbQVtgk2zP5FE4ZkDPLDqV9qqbyzghKxliWIIJ4miQ4pEhdYVDc4Zeaa5k_A2XWs8LOHC/pub?gid=0&single=true&output=csv";    // сұрақтар кестесі (CSV). Бос болса, үлгі сұрақтар
+const SCHOOLS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMuMo4r1BNIqXyn8HLgSo4oXgMMY9_gO-xOh2qkYc9YKv_EfmYL4A8ycmCFsbtR2INiCGkhPvLN7Tf/pub?gid=0&single=true&output=csv";  // мектептер кестесі (CSV): A облыс, B мектеп
+const LB_URL = "https://script.google.com/macros/s/AKfycbzpVT54uMwOHwgXDru3QwgrGmz84cHaI_VbH3JeaudGH76c58m0TKIn3kSrw_TQLBk/exec";       // ортақ рейтинг (Apps Script). Бос болса, рейтинг осы құрылғыда
 // Жауаптан кейін дұрыс батырма қанша секундтан кейін басылады. Бұл уақытты бақылаудан кейін өзгертіңіз.
 const PAUSE_OK = 1;       // дұрыс жауаптан кейін, секунд
 const PAUSE_WRONG = 4;    // қате жауаптан кейін, секунд (қатеде ұзақтау түсінуге көмектеседі)
 const SECONDS = 20;      // әр сұраққа уақыт
 const MIN_STUDENTS = 1;  // мектеп рейтингіне кіру үшін ең аз оқушы саны (шын сайтта 5 қойыңыз)
-const BLOCK = [];        // ник үшін тыйым салынған сөздер, мысалы ["сөз1","сөз2"]
+const BLOCK = ["ова", "ов", "ович", "овна", "қызы", "ұлы", "улы", "кызы"];        // ник үшін тыйым салынған сөздер, мысалы ["сөз1","сөз2"]
 const SOUNDS = {good:[], bad:[]}; // өз дыбыстарыңыз, мысалы bad:["sounds/kate1.mp3"]
 
 // Үлгі: пән -> [сұрақ, жауаптар, дұрыс нөмір (0-ден), кеңес, деңгей]
