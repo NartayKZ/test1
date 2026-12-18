@@ -185,7 +185,7 @@ function home(){
  const inS=inC.filter(q=>q.s==S.subj),lvs=LEV.filter(l=>inS.some(q=>q.lv==l));
  if(S.lv&&!lvs.includes(S.lv))S.lv="";
  const cnt=inS.filter(q=>!S.lv||q.lv==S.lv).length,ns=[5,10,20,50].filter(n=>n<cnt).concat([cnt]);
- if(!ns.includes(S.n))S.n=ns.includes(10)?10:ns[ns.length-1];
+ S.n=Math.max(1,Math.min(S.n,cnt));
  const regs=Object.keys(schools),sch=schools[S.region]||[];
  app.innerHTML=`<h1>Сәлем! 👋</h1>
   <input id="nm" maxlength="20" placeholder="Лақап атың" value="${esc(S.name)}" autocomplete="off">
@@ -196,12 +196,15 @@ function home(){
   <h2>Пән</h2><div class="subs">${subjects.map((s,k)=>`<button class="sub ${s==S.subj?"on":""}" data-s="${esc(s)}"><span>${ICONS[k%ICONS.length]}</span>${esc(s)}<small>${inC.filter(q=>q.s==s).length} сұрақ</small></button>`).join("")}</div>
   <h2>Деңгей</h2><div class="chips">${["",...lvs].map(l=>`<button class="chip ${l==S.lv?"on":""}" data-l="${l}">${l||"Барлығы"}</button>`).join("")}</div>
   <h2>Неше сұрақ?</h2><div class="chips">${ns.map(n=>`<button class="chip ${n==S.n?"on":""}" data-n="${n}">${n==cnt?"Барлығы ("+n+")":n}</button>`).join("")}</div>
+  <input id="cn" type="number" inputmode="numeric" min="1" max="${cnt}" value="${S.n}" placeholder="Өз санын жаз (1–${cnt})" style="margin-top:8px">
   <h2>Режим</h2><div class="chips"><button class="chip ${!S.timed?"on":""}" data-t="0">Уақытсыз</button><button class="chip ${S.timed?"on":""}" data-t="1">⏱ Уақытпен (${SECONDS} сек)</button></div>
   <button class="btn" id="go">Бастау</button>
   <p style="text-align:center"><small>Келесі сұраққа өту үшін әр жолы дұрыс жауапты бас.</small></p>`;
  $("#nm").oninput=e=>{S.name=e.target.value};
  $("#rg").onchange=e=>{S.region=e.target.value;S.school="";home()};
  $("#sc").onchange=e=>{S.school=e.target.value};
+ $("#cn").oninput=e=>{const v=parseInt(e.target.value);if(v>0)S.n=Math.min(v,cnt)};
+ $("#cn").onchange=e=>{e.target.value=S.n};
  const on=(sel,f)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>{f(b);home()});
  on("[data-c]",b=>{S.cls=+b.dataset.c;S.lv=""});on(".sub",b=>{S.subj=b.dataset.s;S.lv=""});
  on("[data-l]",b=>S.lv=b.dataset.l);on("[data-n]",b=>S.n=+b.dataset.n);on("[data-t]",b=>S.timed=b.dataset.t=="1");
