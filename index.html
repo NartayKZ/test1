@@ -210,7 +210,7 @@ function home(){
   <select id="rg"><option value="">Облыс / қала</option>${regs.map(r=>`<option ${r==S.region?"selected":""}>${esc(r)}</option>`).join("")}</select>
   <select id="sc"><option value="">Мектеп (міндетті емес)</option>${sch.map(r=>`<option ${r==S.school?"selected":""}>${esc(r)}</option>`).join("")}</select>
   <h2>Сынып</h2><div class="chips">${cls.map(c=>`<button class="chip ${c==S.cls?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>
-  <h2>Пән</h2><div class="subs">${subjects.map((s,k)=>`<button class="sub ${s==S.subj?"on":""}" data-s="${esc(s)}"><span>${ICONS[k%ICONS.length]}</span>${esc(s)}<small>${inC.filter(q=>q.s==s).length} сұрақ</small></button>`).join("")}</div>
+  <h2>Пән</h2><div class="subs">${subjects.map((s,k)=>{const ic=ICONS[k%ICONS.length];return`<button class="sub ${s==S.subj?"on":""}" data-s="${esc(s)}"><span>${SUB_IMGS[s]?`<img src="${SUB_IMGS[s]}" alt="" onerror="this.parentNode.textContent='${ic}'">`:ic}</span>${esc(s)}<small>${inC.filter(q=>q.s==s).length} сұрақ</small></button>`}).join("")}</div>
   <h2>Деңгей</h2><div class="chips">${["",...lvs].map(l=>`<button class="chip ${l==S.lv?"on":""}" data-l="${l}">${l||"Барлығы"}</button>`).join("")}</div>
   <h2>Неше сұрақ?</h2><div class="chips">${ns.map(n=>`<button class="chip ${n==S.n?"on":""}" data-n="${n}">${n==cnt?"Барлығы ("+n+")":n}</button>`).join("")}</div>
   <input id="cn" type="number" inputmode="numeric" min="1" max="${cnt}" value="${S.n}" placeholder="Өз санын жаз (1–${cnt})" style="margin-top:8px">
