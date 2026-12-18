@@ -76,12 +76,25 @@ small{color:var(--muted);font-weight:500}
 </head>
 <body>
 <main>
-<!-- Жарнама орны (жоғары). Кейін осы div ішіне AdSense / РСЯ кодын қойыңыз. -->
-<div class="ad">«Біздің халықтың бақытты болуы – білім мен өнерде» Міржақып Дулатұлы</div>
-<div class="nav" id="nav"></div>
-<div class="card" id="app"></div>
-<!-- Жарнама орны (төмен). Жауап батырмаларының жанына қоймаңыз. -->
-<div class="ad">Жарнама орны (төмен)</div>
+  <!-- ВЕРХНИЙ БАННЕР-ЭПИГРАФ (без ссылки, с вашей картинкой) -->
+  <div style="margin: 8px 0;">
+    <img src="images/banner%20jogary.png" alt="«Біздің халықтың бақытты болуы – білім мен өнерде» — Міржақып Дулатұлы" style="width:100%; height:auto; border-radius:20px; border:3px solid var(--line); display:block;">
+  </div>
+
+  <div class="nav" id="nav"></div>
+  <div class="card" id="app"></div>
+
+  <!-- НИЖНЯЯ РЕКЛАМА (своя ссылка на YouTube, Instagram или магазин) -->
+  <a href="https://youtube.com" target="_blank" rel="noopener" class="ad" style="text-decoration:none; padding:12px; text-align:center; font-size:15px; font-weight:700;">
+    📢 Жарнама орны — Өту үшін басыңыз →
+  </a>
+
+  <!-- ВАШИ КОНТАКТНЫЕ ДАННЫЕ -->
+  <div style="text-align:center; margin-top:14px; font-size:14px; color:var(--muted);">
+    Жарнама және ұсыныстар бойынша: 
+    <a href="https://wa.me" target="_blank" rel="noopener" style="color:var(--main); font-weight:700; text-decoration:none;">WhatsApp</a> • 
+    <a href="https://t.me" target="_blank" rel="noopener" style="color:var(--main); font-weight:700; text-decoration:none;">Telegram</a>
+  </div>
 </main>
 <div id="fx" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.browser.min.js"></script>
